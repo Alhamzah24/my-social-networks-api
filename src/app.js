@@ -4,6 +4,7 @@
  */
 
 const express = require("express");
+const path = require("path");
 const cors = require("cors");
 const morgan = require("morgan");
 
@@ -28,14 +29,24 @@ app.use(cors());
 app.use(express.json());
 app.use(morgan("dev"));
 
-// Route racine avec informations sur l'API
+// Exposition des fichiers statiques : Documentation web et Fichiers Postman
+app.use("/docs", express.static(path.join(__dirname, "../docs")));
+app.use("/postman", express.static(path.join(__dirname, "../postman")));
+
+// Route racine avec redirection automatique vers /docs pour navigateur ou JSON pour API
 app.get("/", (req, res) => {
+  if (req.accepts("html") && !req.accepts("json")) {
+    return res.redirect("/docs");
+  }
+
   res.status(200).json({
     nom: "My Social Networks API",
     projet: "Refonte des API Facebook - TP Web Service",
     statut: "En ligne et opérationnel",
     version: "1.0.0",
+    documentationWeb: "/docs",
     documentationPostman: "/postman/My_Social_Networks_API.postman_collection.json",
+    environnementPostman: "/postman/My_Social_Networks_API.postman_environment.json",
     endpointsPrincipaux: {
       utilisateurs: "/api/users",
       evenements: "/api/events",

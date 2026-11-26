@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Social Networks API - Documentation Postman & REST</title>
+  <style>
+    :root {
+      --primary: #1877f2;
+      --primary-hover: #166fe5;
+      --bg: #f0f2f5;
+      --sidebar-bg: #ffffff;
+      --card-bg: #ffffff;
+      --text: #1c1e21;
+      --text-muted: #65676b;
+      --border: #e4e6eb;
+      --get: #0084ff;
+      --post: #00a400;
+      --put: #f79c00;
+      --delete: #fa3e3e;
+      --code-bg: #1e1e1e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 320px;
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--border);
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+    }
+
+    .sidebar-header {
+      padding: 24px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--primary);
+      color: white;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .search-box {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      outline: none;
+      background: #f8f9fa;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .nav-links {
+      padding: 12px 0;
+      list-style: none;
+      flex-grow: 1;
+    }
+
+    .nav-group-title {
+      padding: 10px 20px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+    }
+
+    .nav-item a {
+      display: flex;
+      align-items: center;
+      padding: 8px 20px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      gap: 10px;
+      transition: background 0.15s;
+    }
+
+    .nav-item a:hover {
+      background: #f2f3f5;
+    }
+
+    .badge-method {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: white;
+      min-width: 45px;
+      text-align: center;
+    }
+
+    .badge-get { background: var(--get); }
+    .badge-post { background: var(--post); }
+    .badge-put { background: var(--put); }
+    .badge-delete { background: var(--delete); }
+
+    /* Main Content */
+    .content {
+      margin-left: 320px;
+      flex-grow: 1;
+      padding: 32px 40px;
+      max-width: 1100px;
+    }
+
+    .top-banner {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      margin-bottom: 30px;
+    }
+
+    .top-banner h1 {
+      font-size: 24px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-badge {
+      font-size: 12px;
+      background: #e7f3ff;
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+
+    .top-banner p {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: #ff6c37; /* Postman Orange */
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #e05b2b;
+    }
+
+    .btn-secondary {
+      background: #e4e6eb;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #d8dadf;
+    }
+
+    .btn-github {
+      background: #24292e;
+      color: white;
+    }
+
+    .btn-github:hover {
+      background: #000;
+    }
+
+    /* Section & Cards */
+    .section-header {
+      margin: 40px 0 16px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .section-header h2 {
+      font-size: 20px;
+      color: var(--text);
+    }
+
+    .section-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .endpoint-card {
+      background: var(--card-bg);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .endpoint-header {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #fafbfc;
+      border-bottom: 1px solid var(--border);
+      font-family: monospace;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .endpoint-path {
+      color: #050505;
+      word-break: break-all;
+    }
+
+    .endpoint-body {
+      padding: 20px;
+    }
+
+    .endpoint-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .endpoint-explanation {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .rule-tag {
+      display: inline-block;
+      background: #fff3cd;
+      color: #856404;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .code-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .code-grid { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .content { margin-left: 0; padding: 16px; }
+    }
+
+    .code-block-header {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    pre {
+      background: var(--code-bg);
+      color: #d4d4d4;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.4;
+      overflow-x: auto;
+      max-height: 280px;
+    }
+
+    code { font-family: "Fira Code", Consolas, Monaco, monospace; }
+
+    /* Postman Publication notice */
+    .postman-guide {
+      background: #fff8f2;
+      border: 1px solid #ffcca8;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+
+    .postman-guide h3 {
+      font-size: 16px;
+      color: #b34110;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .postman-guide ol {
+      padding-left: 20px;
+      font-size: 13px;
+      color: #4a3424;
+      line-height: 1.6;
+    }
+
+    .postman-guide strong {
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">
+        <div class="brand-icon">f</div>
+        <div>
+          <div class="brand-title">Social Networks API</div>
+          <div class="brand-sub">Documentation Technique REST</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="search-box">
+      <input type="text" id="searchInput" class="search-input" placeholder="Rechercher un endpoint...">
+    </div>
+
+    <ul class="nav-links" id="navList">
+      <li class="nav-group-title">0. Statistiques & Santé</li>
+      <li class="nav-item"><a href="#ep-health"><span class="badge-method badge-get">GET</span> /</a></li>
+      <li class="nav-item"><a href="#ep-stats"><span class="badge-method badge-get">GET</span> /api/stats/overview</a></li>
+
+      <li class="nav-group-title">2.1 Utilisateurs</li>
+      <li class="nav-item"><a href="#ep-users-post"><span class="badge-method badge-post">POST</span> /api/users</a></li>
+      <li class="nav-item"><a href="#ep-users-get"><span class="badge-method badge-get">GET</span> /api/users</a></li>
+      <li class="nav-item"><a href="#ep-users-id"><span class="badge-method badge-get">GET</span> /api/users/:id</a></li>
+
+      <li class="nav-group-title">1.1 & 2.2 Événements</li>
+      <li class="nav-item"><a href="#ep-events-post"><span class="badge-method badge-post">POST</span> /api/events</a></li>
+      <li class="nav-item"><a href="#ep-events-get"><span class="badge-method badge-get">GET</span> /api/events</a></li>
+      <li class="nav-item"><a href="#ep-events-summary"><span class="badge-method badge-get">GET</span> /events/:id/summary</a></li>
+
+      <li class="nav-group-title">1.2 & 2.3 Groupes</li>
+      <li class="nav-item"><a href="#ep-groups-post"><span class="badge-method badge-post">POST</span> /api/groups</a></li>
+      <li class="nav-item"><a href="#ep-groups-event"><span class="badge-method badge-post">POST</span> /groups/:id/events</a></li>
+      <li class="nav-item"><a href="#ep-groups-dash"><span class="badge-method badge-get">GET</span> /groups/:id/dashboard</a></li>
+
+      <li class="nav-group-title">2.4 Fils de Discussion</li>
+      <li class="nav-item"><a href="#ep-disc-post"><span class="badge-method badge-post">POST</span> /api/discussions</a></li>
+      <li class="nav-item"><a href="#ep-disc-msg"><span class="badge-method badge-post">POST</span> /:id/messages</a></li>
+
+      <li class="nav-group-title">2.5 Albums Photo</li>
+      <li class="nav-item"><a href="#ep-albums-post"><span class="badge-method badge-post">POST</span> /api/albums</a></li>
+      <li class="nav-item"><a href="#ep-albums-photo"><span class="badge-method badge-post">POST</span> /:id/photos</a></li>
+
+      <li class="nav-group-title">2.6 Sondages</li>
+      <li class="nav-item"><a href="#ep-polls-post"><span class="badge-method badge-post">POST</span> /api/polls</a></li>
+      <li class="nav-item"><a href="#ep-polls-vote"><span class="badge-method badge-post">POST</span> /:id/vote</a></li>
+      <li class="nav-item"><a href="#ep-polls-results"><span class="badge-method badge-get">GET</span> /:id/results</a></li>
+
+      <li class="nav-group-title">2.7 Billetterie</li>
+      <li class="nav-item"><a href="#ep-ticket-type"><span class="badge-method badge-post">POST</span> /:id/ticket-types</a></li>
+      <li class="nav-item"><a href="#ep-ticket-buy"><span class="badge-method badge-post">POST</span> /:id/tickets/buy</a></li>
+
+      <li class="nav-group-title">2.8 Shopping List</li>
+      <li class="nav-item"><a href="#ep-shopping-post"><span class="badge-method badge-post">POST</span> /:id/shopping-items</a></li>
+
+      <li class="nav-group-title">3 Covoiturage (Bonus)</li>
+      <li class="nav-item"><a href="#ep-carpool-post"><span class="badge-method badge-post">POST</span> /:id/carpools</a></li>
+      <li class="nav-item"><a href="#ep-carpool-book"><span class="badge-method badge-post">POST</span> /:id/book</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="content">
+
+    <div class="top-banner">
+      <h1>My Social Networks API <span class="status-badge">● API Opérationnelle</span></h1>
+      <p>Documentation officielle de la refonte des API Facebook pour le TP Conception de Web Service. Cette interface détaille chaque endpoint, les contraintes fonctionnelles et les données retournées.</p>
+      
+      <div class="actions-bar">
+        <a href="postman/My_Social_Networks_API.postman_collection.json" download class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-5H8l4-4 4 4h-3v5h-2z"/></svg>
+          Télécharger la Collection Postman (.json)
+        </a>
+        <a href="postman/My_Social_Networks_API.postman_environment.json" download class="btn btn-secondary">
+          Télécharger l'Environnement Local
+        </a>
+        <a href="https://github.com/Alhamzah24/my-social-networks-api" target="_blank" class="btn btn-github">
+          Voir le Dépôt GitHub
+        </a>
+      </div>
+    </div>
+
+    <div class="postman-guide">
+      <h3>🚀 Guide de Publication de la Documentation sur Postman</h3>
+      <p style="font-size: 13px; margin-bottom: 10px;">Pour publier la documentation sous ton compte Postman et obtenir ton lien officiel <code>https://documenter.getpostman.com/view/...</code> :</p>
+      <ol>
+        <li>Ouvre <strong>Postman</strong> sur ton ordinateur.</li>
+        <li>Clique sur le bouton <strong>Import</strong> en haut à gauche et sélectionne le fichier <code>postman/My_Social_Networks_API.postman_collection.json</code>.</li>
+        <li>Dans la colonne de gauche, clique sur les trois petits points <strong>(...)</strong> à droite de la collection <em>My Social Networks API</em> > <strong>View documentation</strong>.</li>
+        <li>En haut à droite de la page de doc, clique sur le bouton orange <strong>Publish</strong>.</li>
+        <li>Confirme la publication : Postman génère instantanément ton URL publique officielle consultable par le professeur !</li>
+      </ol>
+    </div>
+
+    <!-- 0. STATS & RACINE -->
+    <div class="section-header">
+      <h2>0. Racine & Statistiques Globales</h2>
+      <p class="section-desc">Vérification de l'état du web service et métriques globales.</p>
+    </div>
+
+    <div class="endpoint-card" id="ep-health">
+      <div class="endpoint-header">
+        <span class="badge-method badge-get">GET</span>
+        <span class="endpoint-path">/</span>
+      </div>
+      <div class="endpoint-body">
+        <div class="endpoint-title">Healthcheck & Plan des Services</div>
+        <div class="endpoint-explanation">Renvoie l'état du serveur en temps réel ainsi que l'ensemble des liens d'accès aux services.</div>
+        <div class="code-grid">
+          <div>
+            <div class="code-block-header">Requête (Headers)</div>
+            <pre><code>Accept: application/json</code></pre>
+          </div>
+          <div>
+            <div class="code-block-header">Données retournées (200 OK)</div>
+            <pre><code>{
+  "nom": "My Social Networks API",
+  "statut": "En ligne et opérationnel",
+  "version": "1.0.0",
+  "endpointsPrincipaux": {
+    "utilisateurs": "/api/users",
+    "evenements": "/api/events",
+    "groupes": "/api/groups",
+    "filsDeDiscussion": "/api/discussions",
+    "albumsPhoto": "/api/albums",
+    "sondages": "/api/polls",
+    "billetterie": "/api/tickets",
+    "shoppingList": "/api/shopping-items",
+    "covoiturage": "/api/carpools",
+    "statistiquesGlobales": "/api/stats/overview"
+  }
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="endpoint-card" id="ep-stats">
+      <div class="endpoint-header">
+        <span class="badge-method badge-get">GET</span>
+        <span class="endpoint-path">/api/stats/overview</span>
+      </div>
+      <div class="endpoint-body">
+        <div class="endpoint-title">Endpoint Spécifique : Statistiques Consolidées</div>
+        <div class="endpoint-explanation">Mise à disposition des données globales de la plateforme : totaux des utilisateurs, événements publics/privés, groupes, billets vendus, covoiturages et articles de shopping.</div>
+        <div class="code-grid">
+          <div>
+            <div class="code-block-header">Requête</div>
+            <pre><code>GET /api/stats/overview</code></pre>
+          </div>
+          <div>
+            <div class="code-block-header">Données retournées (200 OK)</div>
+            <pre><code>{
+  "plateforme": "My Social Networks API",
+  "statistiques": {
+    "utilisateurs": { "total": 5 },
+    "groupes": { "total": 2, "publics": 1, "prives": 1 },
+    "evenements": { "total": 2, "publics": 1, "prives": 1 },
+    "billetterie": { "totalBilletsVendus": 1, "chiffreAffairesTotal": "20.00 €" },
+    "covoiturage": { "placesDisponiblesRestantes": 2 }
+  }
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2.1 UTILISATEURS -->
+    <div class="section-header">
+      <h2>2.1 Utilisateurs (CRUDS)</h2>
+      <p class="section-desc">Gestion des profils avec unicité stricte de l'email.</p>
+    </div>
+
+    <div class="endpoint-card" id="ep-users-post">
+      <div class="endpoint-header">
+        <span class="badge-method badge-post">POST</span>
+        <span class="endpoint-path">/api/users</span>
+      </div>
+      <div class="endpoint-body">
+        <span class="rule-tag">Règle 2.1 : Unicité stricte de l'email</span>
+        <div class="endpoint-title">Créer un utilisateur</div>
+        <div class="endpoint-explanation">Enregistre un nouvel utilisateur. Si un compte existe déjà avec le même email, l'API rejette la demande avec un statut HTTP <code>409 Conflict</code>.</div>
+        <div class="code-grid">
+          <div>
+            <div class="code-block-header">Corps de la Requête (JSON)</div>
+            <pre><code>{
+  "nom": "Dupont",
+  "prenom": "Alexandre",
+  "email": "alexandre.dupont@example.com",
+  "bio": "Développeur Full-Stack"
+}</code></pre>
+          </div>
+          <div>
+            <div class="code-block-header">Données retournées (201 Created)</div>
+            <pre><code>{
+  "message": "Utilisateur créé avec succès.",
+  "user": {
+    "id": "user-mwxiu7ba-12345",
+    "nom": "Dupont",
+    "prenom": "Alexandre",
+    "email": "alexandre.dupont@example.com",
+    "dateInscription": "2026-11-26T13:00:00.000Z"
+  }
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1.1 & 2.2 ÉVÉNEMENTS -->
+    <div class="section-header">
+      <h2>1.1 & 2.2 Événements (CRUDS)</h2>
+      <p class="section-desc">Parcours en 3 étapes, multiples participants et organisateurs.</p>
+    </div>
+
+    <div class="endpoint-card" id="ep-events-post">
+      <div class="endpoint-header">
+        <span class="badge-method badge-post">POST</span>
+        <span class="endpoint-path">/api/events</span>
+      </div>
+      <div class="endpoint-body">
+        <span class="rule-tag">Étape 1 : Configuration de l'événement</span>
+        <div class="endpoint-title">Créer un événement</div>
+        <div class="endpoint-explanation">Saisie des informations essentielles : nom, description, date de début, date de fin, lieu, couverture, visibilité (public/prive), organisateurs et participants.</div>
+        <div class="code-grid">
+          <div>
+            <div class="code-block-header">Corps de la Requête (JSON)</div>
+            <pre><code>{
+  "nom": "Hackathon Tech 2026",
+  "description": "48h de code intensif",
+  "dateDebut": "2026-12-15T09:00:00.000Z",
+  "dateFin": "2026-12-17T18:00:00.000Z",
+  "lieu": "Station F, Paris",
+  "visibilite": "public",
+  "organisateurs": ["user-1"],
+  "billetterieActivee": true,
+  "shoppingListActivee": true,
+  "covoiturageActive": true
+}</code></pre>
+          </div>
+          <div>
+            <div class="code-block-header">Données retournées (201 Created)</div>
+            <pre><code>{
+  "message": "Événement configuré et créé avec succès.",
+  "event": {
+    "id": "event-101",
+    "nom": "Hackathon Tech 2026",
+    "visibilite": "public",
+    "organisateurs": ["user-1"],
+    "participants": ["user-1"]
+  }
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="endpoint-card" id="ep-events-summary">
+      <div class="endpoint-header">
+        <span class="badge-method badge-get">GET</span>
+        <span class="endpoint-path">/api/events/:id/summary</span>
+      </div>
+      <div class="endpoint-body">
+        <div class="endpoint-title">Endpoint Spécifique : Récapitulatif Consolidé de l'Événement</div>
+        <div class="endpoint-explanation">Vue 360° pour les organisateurs agrégeant l'état de la billetterie, les inscrits, les articles de la shopping list et les offres de covoiturage.</div>
+        <div class="code-grid">
+          <div>
+            <div class="code-block-header">Requête</div>
+            <pre><code>GET /api/events/event-1/summary</code></pre>
+          </div>
+          <div>
+            <div class="code-block-header">Données retournées (200 OK)</div>
+            <pre><code>{
+  "evenement": { "id": "event-1", "nom": "Hackathon Annuel 2026" },
+  "statistiques": {
+    "totalOrganisateurs": 2,
+    "totalParticipants": 5,
+    "billetterie": { "activee": true, "billetsVendus": 1 },
+    "shoppingList": { "totalArticlesApportes": 2 },
+    "covoiturage": { "totalTrajetsProposes": 1 }
+  }
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1.2 & 2.3 GROUPES -->
+    <div class="section-header">
+      <h2>1.2 & 2.3 Groupes (CRUDS)</h2>
+      <p class="section-desc">Groupes public/privé/secret et invitation automatique en un clic.</p>
+    </div>
+
+    <div class="endpoint-card" id="ep-groups-event">
+      <div class="endpoint-header">
+        <span class="badge-method badge-post">POST</span>
+        <span class="endpoint-path">/api/groups/:id/events</span>
+      </div>
+      <div class="endpoint-body">
+        <span class="rule-tag">Règle 1.2 : Invitation de tous les membres en 1 clic</span>
+        <div class="endpoint-title">Créer un événement dans un groupe</div>
+        <div class="endpoint-explanation">Créé au sein d'un groupe en ajoutant AUTOMATIQUEMENT l'ensemble des membres du groupe dans la liste des participants de l'événement.</div>
+        <div class="code-grid">
+          <div>
+            <div class="code-block-header">Corps de la Requête (JSON)</div>
+            <pre><code>{
+  "nom": "Afterwork de la Communauté",
+  "dateDebut": "2026-12-22T19:00:00.000Z",
+  "dateFin": "2026-12-22T22:00:00.000Z",
+  "lieu": "Café Paris",
+  "organisateurId": "user-1"
+}</code></pre>
+          </div>
+          <div>
+            <div class="code-block-header">Données retournées (201 Created)</div>
+            <pre><code>{
+  "message": "Événement créé. Tous les membres ont été invités automatiquement.",
+  "nombreMembresInvites": 4,
+  "event": {
+    "id": "event-102",
+    "groupeId": "group-1",
+    "participants": ["user-1", "user-2", "user-3", "user-4"]
+  }
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2.4 FILS DE DISCUSSION -->
+    <div class="section-header">
+      <h2>2.4 Fils de Discussion (CRUDS)</h2>
+      <p class="section-desc">Exclusion mutuelle stricte : lié à 1 groupe OU 1 événement, mais pas les deux.</p>
+    </div>
+
+    <div class="endpoint-card" id="ep-disc-post">
+      <div class="endpoint-header">
+        <span class="badge-method badge-post">POST</span>
+        <span class="endpoint-path">/api/discussions</span>
+      </div>
+      <div class="endpoint-body">
+        <span class="rule-tag">Règle 2.4 : Exclusion Mutuelle Stricte</span>
+        <div class="endpoint-title">Créer un fil de discussion</div>
+        <div class="endpoint-explanation">Doit être lié à 1 groupe OU 1 événement. Si les deux identifiants sont renseignés, ou si aucun n'est renseigné, l'API renvoie une erreur <code>400 Bad Request</code>.</div>
+        <div class="code-grid">
+          <div>
+            <div class="code-block-header">Corps de la Requête (JSON)</div>
+            <pre><code>{
+  "titre": "Organisation du buffet",
+  "evenementId": "event-1"
+}</code></pre>
+          </div>
+          <div>
+            <div class="code-block-header">Données retournées (201 Created)</div>
+            <pre><code>{
+  "message": "Fil de discussion créé avec succès.",
+  "discussion": {
+    "id": "disc-501",
+    "titre": "Organisation du buffet",
+    "evenementId": "event-1",
+    "groupeId": null,
+    "messages": []
+  }
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2.7 BILLETTERIE -->
+    <div class="section-header">
+      <h2>2.7 Billetterie (CRUDS)</h2>
+      <p class="section-desc">Stock limité et 1 seul billet maximum par personne extérieure.</p>
+    </div>
+
+    <div class="endpoint-card" id="ep-ticket-buy">
+      <div class="endpoint-header">
+        <span class="badge-method badge-post">POST</span>
+        <span class="endpoint-path">/api/events/:id/tickets/buy</span>
+      </div>
+      <div class="endpoint-body">
+        <span class="rule-tag">Règle 2.7 : 1 seul billet par personne extérieure</span>
+        <div class="endpoint-title">Acheter un billet</div>
+        <div class="endpoint-explanation">Une personne extérieure ne peut obtenir qu'un seul billet pour l'événement. Toute tentative d'achat d'un 2ème billet par la même personne est bloquée (<code>400 Bad Request</code>).</div>
+        <div class="code-grid">
+          <div>
+            <div class="code-block-header">Corps de la Requête (JSON)</div>
+            <pre><code>{
+  "typeBilletId": "tt-1",
+  "nom": "Moreau",
+  "prenom": "Sophie",
+  "adresseComplete": "14 rue de la République, 75011 Paris"
+}</code></pre>
+          </div>
+          <div>
+            <div class="code-block-header">Données retournées (201 Created)</div>
+            <pre><code>{
+  "message": "Billet acheté avec succès.",
+  "ticket": {
+    "id": "ticket-901",
+    "nom": "Moreau",
+    "prenom": "Sophie",
+    "adresseComplete": "14 rue de la République, 75011 Paris",
+    "dateAchat": "2026-11-26T13:15:00.000Z"
+  },
+  "typeBillet": { "nom": "Pass Développeur", "restants": 49 }
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2.8 SHOPPING LIST -->
+    <div class="section-header">
+      <h2>2.8 Shopping List (CRUDS)</h2>
+      <p class="section-desc">Unicité absolue de chaque chose apportée par événement.</p>
+    </div>
+
+    <div class="endpoint-card" id="ep-shopping-post">
+      <div class="endpoint-header">
+        <span class="badge-method badge-post">POST</span>
+        <span class="endpoint-path">/api/events/:id/shopping-items</span>
+      </div>
+      <div class="endpoint-body">
+        <span class="rule-tag">Règle 2.8 : Unicité stricte par événement</span>
+        <div class="endpoint-title">Ajouter un article à apporter</div>
+        <div class="endpoint-explanation">Indique le nom, la quantité et l'heure d'arrivée. Si quelqu'un apporte déjà un article du même nom pour cet événement, l'API renvoie un statut <code>400 Bad Request</code>.</div>
+        <div class="code-grid">
+          <div>
+            <div class="code-block-header">Corps de la Requête (JSON)</div>
+            <pre><code>{
+  "userId": "user-2",
+  "nom": "Pack de bouteilles d'eau 6x1.5L",
+  "quantite": "3 packs",
+  "heureArrivee": "08h30"
+}</code></pre>
+          </div>
+          <div>
+            <div class="code-block-header">Données retournées (201 Created)</div>
+            <pre><code>{
+  "message": "Article ajouté à la shopping list avec succès.",
+  "item": {
+    "id": "shop-201",
+    "nom": "Pack de bouteilles d'eau 6x1.5L",
+    "quantite": "3 packs",
+    "heureArrivee": "08h30"
+  }
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 COVOITURAGE -->
+    <div class="section-header">
+      <h2>3 Covoiturage (CRUDS Bonus)</h2>
+      <p class="section-desc">Gestion des places disponibles et temps maximum d'écart.</p>
+    </div>
+
+    <div class="endpoint-card" id="ep-carpool-post">
+      <div class="endpoint-header">
+        <span class="badge-method badge-post">POST</span>
+        <span class="endpoint-path">/api/events/:id/carpools</span>
+      </div>
+      <div class="endpoint-body">
+        <div class="endpoint-title">Proposer un trajet de covoiturage</div>
+        <div class="endpoint-explanation">Indique lieu de départ, heure de départ, prix proposé, places disponibles et temps maximum d'écart.</div>
+        <div class="code-grid">
+          <div>
+            <div class="code-block-header">Corps de la Requête (JSON)</div>
+            <pre><code>{
+  "conducteurId": "user-3",
+  "lieuDepart": "Gare de Lyon, Paris",
+  "heureDepart": "07h45",
+  "prixPropose": 5.0,
+  "placesDisponibles": 3,
+  "tempsMaxEcart": "30 minutes (trajet 45min, max 1h15)"
+}</code></pre>
+          </div>
+          <div>
+            <div class="code-block-header">Données retournées (201 Created)</div>
+            <pre><code>{
+  "message": "Trajet de covoiturage proposé avec succès.",
+  "carpool": {
+    "id": "carpool-301",
+    "lieuDepart": "Gare de Lyon, Paris",
+    "placesDisponibles": 3,
+    "passagers": []
+  }
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    // Filtre de recherche dynamique
+    const searchInput = document.getElementById('searchInput');
+    const cards = document.querySelectorAll('.endpoint-card');
+    const navItems = document.querySelectorAll('.nav-item');
+
+    searchInput.addEventListener('input', (e) => {
+      const term = e.target.value.toLowerCase().trim();
+      cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        card.style.display = text.includes(term) ? 'block' : 'none';
+      });
+      navItems.forEach(item => {
+        const text = item.textContent.toLowerCase();
+        item.style.display = text.includes(term) ? 'block' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>
