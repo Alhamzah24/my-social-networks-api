@@ -1,0 +1,29 @@
+{
+  "name": "my-social-networks-api",
+  "version": "1.0.0",
+  "description": "TP Développement d'un Web Service - Refonte des API Facebook (My Social Networks API)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "node scripts/test-api.js"
+  },
+  "keywords": [
+    "api",
+    "express",
+    "facebook",
+    "web-service",
+    "rest-api",
+    "postman"
+  ],
+  "author": "Étudiant - Promo Web Service",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}
